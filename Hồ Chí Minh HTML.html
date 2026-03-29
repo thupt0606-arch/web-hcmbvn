@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Hồ Chí Minh - Người kể chuyện đất nước bằng cả cuộc đời</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI";}
+body{overflow:hidden;background:black;color:white;}
+
+/* INTRO */
+#intro{
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:9999;
+    overflow:hidden;
+}
+
+#intro video{
+    position:absolute;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    background:red;
+    filter:brightness(0.6);
+}
+
+.intro-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    font-size:40px;
+}
+
+.intro-text button{
+    margin-top:20px;
+    padding:10px 20px;
+    border:none;
+    background:red;
+    color:white;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+/* SLIDE */
+.container{
+    display:flex;
+    width:400vw;
+    height:100vh;
+    transition:0.8s;
+}
+
+section{
+    width:100vw;
+    height:100vh;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* BG */
+.bg{
+    position:absolute;
+    width:110%;
+    height:110%;
+    background-size:cover;
+    background-position:center;
+    filter:blur(4px) brightness(0.5);
+}
+
+.overlay{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:linear-gradient(135deg, rgba(139,0,0,0.8), rgba(0,0,0,0.7));
+}
+
+.content{
+    position:relative;
+    text-align:center;
+    max-width:800px;
+}
+
+h1{font-size:50px;margin-bottom:15px;}
+p{opacity:0.95;line-height:1.6}
+
+/* MENU */
+nav{
+    position:fixed;
+    top:20px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:1000;
+}
+
+nav button{
+    margin:0 8px;
+    padding:8px 15px;
+    border:none;
+    border-radius:20px;
+    background:white;
+    color:red;
+    cursor:pointer;
+}
+
+/* DOT */
+.dots{
+    position:fixed;
+    right:20px;
+    top:50%;
+}
+
+.dot{
+    width:10px;height:10px;
+    background:white;
+    margin:10px 0;
+    border-radius:50%;
+    opacity:0.4;
+}
+
+.dot.active{
+    opacity:1;
+    background:gold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">
+    <video autoplay muted loop playsinline>
+        <source src="flag.mp4" type="video/mp4">
+    </video>
+
+    <div class="intro-text">
+      HỒ CHÍ MINH
+      <br>
+      <span style="font-size:20px;opacity:0.8;">
+      Người kể chuyện đất nước bằng cả cuộc đời
+      </span>
+        <br>
+        <button onclick="start()">Bắt đầu</button>
+    </div>
+</div>
+
+<!-- MENU -->
+<nav>
+<button onclick="goTo(0)">Trang chủ</button>
+<button onclick="goTo(1)">Giới thiệu</button>
+<button onclick="goTo(2)">Tiểu sử</button>
+<button onclick="goTo(3)">Mở rộng</button>
+</nav>
+
+<div class="container" id="slider">
+
+<!-- TRANG CHỦ -->
+<section>
+<div class="content" style="display:flex;align-items:center;gap:30px;">
+
+<img src="https://inkythuatso.com/uploads/thumbnails/800/2023/03/hinh-anh-bac-ho-cuoi-3-04-11-51-43.jpg?w=1130" style="
+width:260px;
+border-radius:15px;
+box-shadow:0 0 25px rgba(255,0,0,0.6);
+">
+
+<div>
+<h1>Trang chủ</h1>
+<p>
+Trong dòng chảy lịch sử của dân tộc Việt Nam, có những con người đã trở thành biểu tượng bất diệt, 
+gắn liền với vận mệnh của cả một đất nước. Hồ Chí Minh chính là một con người như thế.
+
+Không chỉ là vị lãnh tụ thiên tài của cách mạng Việt Nam, Người còn là hiện thân của ý chí quật cường, 
+của khát vọng độc lập và tự do cháy bỏng trong trái tim mỗi người dân Việt Nam. 
+Cuộc đời của Người là hành trình không ngừng nghỉ để tìm ra con đường cứu nước đúng đắn, 
+đưa dân tộc thoát khỏi xiềng xích nô lệ.
+
+Hơn cả một nhà chính trị, Hồ Chí Minh là một con người giàu lòng nhân ái, sống giản dị, 
+gần gũi với nhân dân. Chính điều đó đã khiến Người không chỉ được kính trọng mà còn được yêu thương sâu sắc.
+
+Website này được xây dựng nhằm tái hiện lại cuộc đời, sự nghiệp và những giá trị tư tưởng to lớn 
+mà Người đã để lại cho dân tộc Việt Nam và nhân loại.
+</p>
+</div>
+
+</div>
+</section>
+
+<!-- GIỚI THIỆU -->
+<section>
+<div class="bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/3/3c/Ho_Chi_Minh_1945.jpg');"></div>
+<div class="overlay"></div>
+<div class="content">
+<h1>Đôi nét về vị lãnh tựu vĩ đại</h1>
+<p>
+Hồ Chí Minh không chỉ là một nhà cách mạng vĩ đại mà còn là danh nhân văn hóa thế giới, 
+người đã góp phần làm thay đổi lịch sử dân tộc Việt Nam trong thế kỷ XX.
+
+Điểm đặc biệt làm nên tầm vóc của Người chính là sự kết hợp hài hòa giữa trí tuệ, bản lĩnh chính trị 
+và lòng nhân ái sâu sắc. Trong suốt cuộc đời hoạt động, Người luôn đặt lợi ích của dân tộc lên trên hết, 
+lấy hạnh phúc của nhân dân làm mục tiêu cao nhất.
+
+Không chỉ lãnh đạo cách mạng đi đến thắng lợi, Hồ Chí Minh còn để lại một hệ thống tư tưởng sâu sắc, 
+bao gồm tư tưởng về độc lập dân tộc, về con người, về đạo đức và lối sống. 
+Những giá trị ấy không chỉ có ý nghĩa trong quá khứ mà còn mang tính định hướng cho hiện tại và tương lai.
+
+Hình ảnh một vị lãnh tụ giản dị, gần gũi, luôn quan tâm đến từng người dân đã trở thành biểu tượng đẹp 
+trong lòng nhân dân Việt Nam và bạn bè quốc tế.
+</p>
+</div>
+</section>
+
+<!-- TIỂU SỬ -->
+<section>
+<div class="content">
+
+<h1>Tiểu sử của Chủ tịch Hồ Chí Minh</h1>
+
+<img src="https://inkythuatso.com/uploads/thumbnails/800/2023/03/hinh-anh-bac-ho-cuoi-1-04-11-51-12.jpg?w=1130" style="
+width:320px;
+margin:15px 0;
+border-radius:15px;
+box-shadow:0 0 30px rgba(255,0,0,0.7);
+">
+
+<p>
+Hồ Chí Minh, tên khai sinh là Nguyễn Sinh Cung, sinh ngày 19 tháng 5 năm 1890 tại làng Kim Liên, Nghệ An. 
+Sinh ra trong một gia đình nhà nho yêu nước, từ nhỏ Người đã sớm chứng kiến cảnh đất nước bị thực dân đô hộ, 
+nhân dân sống trong cảnh lầm than, áp bức.
+
+Năm 1911, với lòng yêu nước mãnh liệt và khát vọng giải phóng dân tộc, Người rời bến cảng Nhà Rồng, 
+bắt đầu hành trình ra đi tìm đường cứu nước. Trong suốt hơn 30 năm bôn ba khắp năm châu bốn biển, 
+Người đã làm nhiều nghề khác nhau, sống và hoạt động tại nhiều quốc gia như Pháp, Anh, Mỹ, Liên Xô, Trung Quốc...
+
+Trong quá trình đó, Người không ngừng học hỏi, tiếp thu tinh hoa văn hóa nhân loại, 
+đồng thời tìm hiểu các con đường cách mạng trên thế giới. 
+Từ đó, Người đã tìm ra con đường đúng đắn cho cách mạng Việt Nam – con đường giải phóng dân tộc 
+gắn liền với chủ nghĩa xã hội.
+
+Năm 1930, Người sáng lập Đảng Cộng sản Việt Nam, đặt nền móng cho phong trào cách mạng trong nước. 
+Dưới sự lãnh đạo của Người, cách mạng Việt Nam từng bước phát triển và đi đến thắng lợi.
+
+Ngày 2 tháng 9 năm 1945, tại quảng trường Ba Đình, Hà Nội, Hồ Chí Minh đã đọc bản Tuyên ngôn Độc lập, 
+khai sinh nước Việt Nam Dân chủ Cộng hòa, mở ra một kỷ nguyên mới – kỷ nguyên độc lập, tự do cho dân tộc.
+
+Trong suốt cuộc đời hoạt động cách mạng, Người luôn sống giản dị, gần gũi với nhân dân, 
+dành trọn tình yêu thương cho đồng bào và đất nước. 
+Không chỉ là một nhà lãnh đạo tài ba, Người còn là tấm gương sáng về đạo đức, lối sống và lý tưởng cao đẹp.
+
+Ngày 2 tháng 9 năm 1969, Hồ Chí Minh qua đời, để lại niềm tiếc thương vô hạn cho toàn thể dân tộc Việt Nam 
+và bạn bè quốc tế. Tuy Người đã đi xa, nhưng tư tưởng, đạo đức và phong cách của Người 
+vẫn mãi là kim chỉ nam cho các thế hệ mai sau.
+
+Cuộc đời của Hồ Chí Minh là biểu tượng sáng ngời của lòng yêu nước, ý chí kiên cường 
+và khát vọng độc lập, tự do – những giá trị thiêng liêng của dân tộc Việt Nam.
+</p>
+</div>
+</section>
+
+<!-- MỞ RỘNG -->
+<section>
+<div class="bg" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/1/1c/Ho_Chi_Minh_with_children.jpg');"></div>
+<div class="overlay"></div>
+<div class="content">
+<h1>Mở rộng</h1>
+<p>
+Di sản mà Hồ Chí Minh để lại không chỉ dừng lại ở việc giành lại độc lập cho dân tộc, 
+mà còn là một hệ thống tư tưởng mang giá trị bền vững theo thời gian.
+
+Người luôn nhấn mạnh rằng: độc lập dân tộc phải gắn liền với tự do và hạnh phúc của nhân dân. 
+Đó không chỉ là mục tiêu của cách mạng, mà còn là lý tưởng sống mà mỗi con người cần hướng tới.
+
+Trong bối cảnh xã hội hiện đại, những giá trị mà Người để lại vẫn giữ nguyên ý nghĩa sâu sắc. 
+Đó là tinh thần tự lực tự cường, là trách nhiệm với cộng đồng, là lối sống giản dị nhưng đầy nhân văn.
+
+Đối với thế hệ trẻ hôm nay, học tập và làm theo tư tưởng, đạo đức của Hồ Chí Minh 
+không chỉ là một khẩu hiệu, mà cần trở thành hành động cụ thể trong học tập, lao động và cuộc sống.
+
+“Không có gì quý hơn độc lập, tự do” – câu nói ấy không chỉ là chân lý của quá khứ, 
+mà còn là lời nhắc nhở cho hiện tại và tương lai của dân tộc Việt Nam.
+</p>
+
+<p><b>Nhóm thực hiện:</b> Nhóm 8</p>
+
+<p><b>Thành viên:</b><br>
+Phan Thị Thu Phương<br>
+Đặng Võ Anh Thư<br>
+Nguyễn Thị Bảo An<br>
+Phạm Gia Khang<br>
+Lưu Gia Mẫn<br>
+</p>
+</div>
+</section>
+
+</div>
+
+<!-- DOT -->
+<div class="dots">
+<div class="dot active"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+
+<script>
+let index=0;
+const slider=document.getElementById("slider");
+const dots=document.querySelectorAll(".dot");
+
+/* INTRO + GIỌNG ĐỌC */
+function start(){
+    document.getElementById("intro").style.display="none";
+
+    const msg = new SpeechSynthesisUtterance(
+        "Độc lập... Tự do... Hạnh phúc..."
+    );
+
+    msg.lang = "vi-VN";
+    msg.rate = 0.75;
+    msg.pitch = 0.6;
+
+    speechSynthesis.speak(msg);
+}
+
+/* SLIDE */
+function goTo(i){
+    index=i;
+    slider.style.transform=`translateX(-${i*100}vw)`;
+    dots.forEach(d=>d.classList.remove("active"));
+    dots[i].classList.add("active");
+}
+
+window.addEventListener("wheel",(e)=>{
+    if(e.deltaY>0) index++;
+    else index--;
+    if(index<0) index=0;
+    if(index>3) index=3;
+    goTo(index);
+});
+</script>
+
+</body>
+</html>
